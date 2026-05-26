@@ -16,6 +16,7 @@
                 { id: 'tickets', label: 'List Tiket', icon: 'fa-ticket', href: '{{ route('tickets') }}' },
                 { id: 'satisfaction_pending', label: 'Belum Isi Survei', icon: 'fa-user-clock', href: '{{ route('satisfaction.pending-users') }}' },
                 { id: 'users', label: 'Daftar Karyawan', icon: 'fa-users', href: '{{ route('employees') }}' },
+                { id: 'email_logs', label: 'Log Email', icon: 'fa-envelope-open-text', href: '{{ route('email-logs') }}' },
                 { id: 'settings', label: 'Pengaturan', icon: 'fa-gear', href: '{{ route('settings') }}' }
             ]"
       :key="item.id">

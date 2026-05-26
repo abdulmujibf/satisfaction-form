@@ -124,6 +124,125 @@
       </form>
     </div>
 
+    {{-- ── Jadwal Otomatis ── --}}
+    <div class="rounded-xl border border-slate-200 bg-white shadow-sm">
+      <div class="border-b border-slate-100 px-6 py-4">
+        <div class="flex items-center gap-2">
+          <div class="flex h-8 w-8 items-center justify-center rounded-lg bg-red-50 text-red-600">
+            <i class="fa fa-clock text-sm"></i>
+          </div>
+          <div>
+            <h2 class="text-sm font-semibold text-slate-800">Jadwal Pengiriman Otomatis</h2>
+            <p class="text-xs text-slate-500">Kirim undangan survei secara otomatis ke karyawan sesuai jadwal.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="px-6 py-5 space-y-4">
+
+        {{-- Toggle aktif --}}
+        <div class="flex items-center justify-between rounded-lg border border-slate-200 px-4 py-3">
+          <div>
+            <p class="text-sm font-medium text-slate-800">Aktifkan penjadwalan otomatis</p>
+            <p class="text-xs text-slate-500 mt-0.5">Scheduler akan berjalan sesuai frekuensi dan jam yang dikonfigurasi di bawah.</p>
+          </div>
+          <button type="button"
+            wire:click="$toggle('scheduleEnabled')"
+            class="relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none focus:ring-2 focus:ring-red-400 focus:ring-offset-2 {{ $scheduleEnabled ? 'bg-red-600' : 'bg-slate-200' }}">
+            <span class="pointer-events-none inline-block h-5 w-5 rounded-full bg-white shadow ring-0 transition duration-200 ease-in-out {{ $scheduleEnabled ? 'translate-x-5' : 'translate-x-0' }}"></span>
+          </button>
+        </div>
+
+        {{-- Detail jadwal (disembunyikan jika nonaktif) --}}
+        <div class="{{ $scheduleEnabled ? '' : 'opacity-40 pointer-events-none' }} space-y-4">
+
+          {{-- Frekuensi --}}
+          <div>
+            <label class="mb-1.5 block text-xs font-semibold text-slate-600">Frekuensi</label>
+            <div class="grid grid-cols-3 gap-2">
+              @foreach (['daily' => 'Harian', 'weekly' => 'Mingguan', 'monthly' => 'Bulanan'] as $freq => $label)
+                <button type="button"
+                  wire:click="$set('scheduleFrequency', '{{ $freq }}')"
+                  class="rounded-lg border px-3 py-2 text-sm font-medium transition-colors
+                    {{ $scheduleFrequency === $freq
+                        ? 'border-red-500 bg-red-50 text-red-700'
+                        : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50' }}">
+                  {{ $label }}
+                </button>
+              @endforeach
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+
+            {{-- Hari dalam seminggu (hanya weekly) --}}
+            @if ($scheduleFrequency === 'weekly')
+              <div>
+                <label class="mb-1.5 block text-xs font-semibold text-slate-600">Hari Pengiriman</label>
+                <select wire:model="scheduleWeekDay"
+                  class="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-800 shadow-sm focus:border-red-400 focus:outline-none focus:ring-2 focus:ring-red-100">
+                  <option value="0">Minggu</option>
+                  <option value="1">Senin</option>
+                  <option value="2">Selasa</option>
+                  <option value="3">Rabu</option>
+                  <option value="4">Kamis</option>
+                  <option value="5">Jumat</option>
+                  <option value="6">Sabtu</option>
+                </select>
+              </div>
+            @endif
+
+            {{-- Tanggal dalam sebulan (hanya monthly) --}}
+            @if ($scheduleFrequency === 'monthly')
+              <div>
+                <label class="mb-1.5 block text-xs font-semibold text-slate-600">Tanggal Pengiriman</label>
+                <select wire:model="scheduleMonthDay"
+                  class="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-800 shadow-sm focus:border-red-400 focus:outline-none focus:ring-2 focus:ring-red-100">
+                  @for ($d = 1; $d <= 28; $d++)
+                    <option value="{{ $d }}">Tanggal {{ $d }}</option>
+                  @endfor
+                </select>
+                <p class="mt-1 text-xs text-slate-400">Maksimal tanggal 28 agar valid di semua bulan.</p>
+              </div>
+            @endif
+
+            {{-- Jam (selalu tampil) --}}
+            <div>
+              <label class="mb-1.5 block text-xs font-semibold text-slate-600">Jam Pengiriman</label>
+              <input wire:model="scheduleTime" type="time"
+                class="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-800 shadow-sm focus:border-red-400 focus:outline-none focus:ring-2 focus:ring-red-100" />
+            </div>
+          </div>
+
+          {{-- Ringkasan jadwal --}}
+          <div class="rounded-lg bg-slate-50 border border-slate-200 px-4 py-3 text-xs text-slate-600">
+            <i class="fa fa-calendar-check mr-1 text-slate-400"></i>
+            <span>
+              Pengiriman:
+              @if ($scheduleFrequency === 'daily')
+                setiap hari pukul <strong>{{ $scheduleTime }} WIB</strong>.
+              @elseif ($scheduleFrequency === 'weekly')
+                setiap
+                <strong>{{ ['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'][(int)$scheduleWeekDay] }}</strong>
+                pukul <strong>{{ $scheduleTime }} WIB</strong>.
+              @elseif ($scheduleFrequency === 'monthly')
+                setiap tanggal <strong>{{ $scheduleMonthDay }}</strong>
+                pukul <strong>{{ $scheduleTime }} WIB</strong>.
+              @endif
+            </span>
+          </div>
+
+        </div>
+
+        <p class="text-xs text-slate-400">
+          Zona waktu: <strong>Asia/Jakarta (WIB)</strong>. Pastikan
+          <code class="rounded bg-slate-100 px-1 py-0.5 font-mono">php artisan schedule:run</code>
+          sudah terdaftar di crontab server, dan queue worker berjalan.
+          Klik <strong>Simpan Pengaturan</strong> untuk menyimpan jadwal.
+        </p>
+      </div>
+    </div>
+
     {{-- ── Test Send Email ── --}}
     <div class="rounded-xl border border-slate-200 bg-white shadow-sm">
       <div class="border-b border-slate-100 px-6 py-4">

@@ -1,6 +1,7 @@
 <?php
 
 use App\Livewire\Pages\Dashboard;
+use App\Livewire\Pages\EmailLogs;
 use App\Livewire\Pages\Employees;
 use App\Livewire\Pages\SatisfactionPendingUsers;
 use App\Livewire\Pages\Settings;
@@ -21,6 +22,7 @@ Route::group(['middleware' => 'auth'], function () {
   Route::get('/employees', Employees::class)->name('employees');
   Route::get('/satisfaction/pending-users', SatisfactionPendingUsers::class)->name('satisfaction.pending-users');
   Route::get('/settings', Settings::class)->name('settings');
+  Route::get('/email-logs', EmailLogs::class)->name('email-logs');
 
   Route::get('logout', function () {
     Auth::logout();
