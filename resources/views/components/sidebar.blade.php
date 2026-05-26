@@ -16,7 +16,7 @@
                 { id: 'tickets', label: 'List Tiket', icon: 'fa-ticket', href: '{{ route('tickets') }}' },
                 { id: 'satisfaction_pending', label: 'Belum Isi Survei', icon: 'fa-user-clock', href: '{{ route('satisfaction.pending-users') }}' },
                 { id: 'users', label: 'Daftar Karyawan', icon: 'fa-users', href: '{{ route('employees') }}' },
-                { id: 'settings', label: 'Pengaturan', icon: 'fa-gear' }
+                { id: 'settings', label: 'Pengaturan', icon: 'fa-gear', href: '{{ route('settings') }}' }
             ]"
       :key="item.id">
       <a :href="item.href"

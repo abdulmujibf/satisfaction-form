@@ -3,6 +3,7 @@
 use App\Livewire\Pages\Dashboard;
 use App\Livewire\Pages\Employees;
 use App\Livewire\Pages\SatisfactionPendingUsers;
+use App\Livewire\Pages\Settings;
 use App\Livewire\Pages\Ticket;
 use App\Livewire\Pages\TicketFeedback;
 use Illuminate\Support\Facades\Route;
@@ -19,6 +20,7 @@ Route::group(['middleware' => 'auth'], function () {
   Route::get('/tickets', Ticket::class)->name('tickets');
   Route::get('/employees', Employees::class)->name('employees');
   Route::get('/satisfaction/pending-users', SatisfactionPendingUsers::class)->name('satisfaction.pending-users');
+  Route::get('/settings', Settings::class)->name('settings');
 
   Route::get('logout', function () {
     Auth::logout();
